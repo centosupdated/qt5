@@ -1,13 +1,12 @@
 
 Name: qt5
-Version: 5.11.1
-Release: 2%{?dist}
+Version: 5.12.5
+Release: 3%{?dist}
 Summary: Qt5 meta package
 License: GPLv3
 URL: https://getfedora.org/
 Source0: macros.qt5
-Source1: macros.qt5-srpm
-Source2: qmake-qt5.sh
+Source1: qmake-qt5.sh
 BuildArch: noarch
 
 Requires: qt5-qdbusviewer
@@ -97,21 +96,24 @@ Summary: RPM macros for source Qt5 packages
 %description srpm-macros
 %{summary}.
 
-
 %install
 install -Dpm644 %{SOURCE0} %{buildroot}%{_rpmconfigdir}/macros.d/macros.qt5
-install -Dpm644 %{SOURCE1} %{buildroot}%{_rpmconfigdir}/macros.d/macros.qt5-srpm
-install -Dpm755 %{SOURCE2} %{buildroot}%{_bindir}/qmake-qt5.sh
+install -Dpm755 %{SOURCE1} %{buildroot}%{_bindir}/qmake-qt5.sh
 mkdir -p %{buildroot}%{_datadir}/qt5/wrappers
 ln -s %{_bindir}/qmake-qt5.sh %{buildroot}%{_datadir}/qt5/wrappers/qmake-qt5
 ln -s %{_bindir}/qmake-qt5.sh %{buildroot}%{_datadir}/qt5/wrappers/qmake
 
-# substitute custom flags
+# substitute custom flags, and the path to binaries: binaries referenced from
+# macros should not change if an application is built with a different prefix.
+# %_libdir is left as /usr/%{_lib} (e.g.) so that the resulting macros are
+# architecture independent, and don't hardcode /usr/lib or /usr/lib64.
 sed -i \
   -e "s|@@QT5_CFLAGS@@|%{?qt5_cflags}|g" \
   -e "s|@@QT5_CXXFLAGS@@|%{?qt5_cxxflags}|g" \
   -e "s|@@QT5_RPM_LD_FLAGS@@|%{?qt5_rpm_ld_flags}|g" \
   -e "s|@@QT5_RPM_OPT_FLAGS@@|%{?qt5_rpm_opt_flags}|g" \
+  -e "s|@@QMAKE@@|%{_prefix}/%%{_lib}/qt5/bin/qmake|g" \
+  -e "s|@@QMAKE_QT5_WRAPPER@@|%{_bindir}/qmake-qt5.sh|g" \
   %{buildroot}%{_rpmconfigdir}/macros.d/macros.qt5
 
 mkdir -p %{buildroot}%{_docdir}/qt5
@@ -131,10 +133,21 @@ echo "- Qt5 devel meta package" > %{buildroot}%{_docdir}/qt5-devel/README
 %{_datadir}/qt5/wrappers/
 
 %files srpm-macros
-%{_rpmconfigdir}/macros.d/macros.qt5-srpm
 
 
 %changelog
+* Tue Oct 29 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-3
+- Re-add srpm macros, just leave them empty
+  Resolves: bz#1733133
+
+* Tue Oct 29 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-2
+- Drop srpm macros as we don't ship qtwebengine
+  Resolves: bz#1733133
+
+* Tue Oct 29 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-1
+- 5.12.5 + sync with Fedora
+  Resolves: bz#1733133
+
 * Mon Jul 09 2018 Jan Grulich <jgrulich@redhat.com> - 5.11.1-2
 - drop dependency on qt5-qtenginio
 
