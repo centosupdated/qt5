@@ -1,7 +1,7 @@
 
 Name: qt5
-Version: 5.12.5
-Release: 3%{?dist}
+Version: 5.15.2
+Release: 1%{?dist}
 Summary: Qt5 meta package
 License: GPLv3
 URL: https://getfedora.org/
@@ -136,6 +136,14 @@ echo "- Qt5 devel meta package" > %{buildroot}%{_docdir}/qt5-devel/README
 
 
 %changelog
+* Mon Mar 29 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-1
+- 5.15.2
+  Resolves: bz#1928156
+
+* Mon Mar 29 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.1-1
+- 5.15.1
+  Resolves: bz#1928156
+
 * Tue Oct 29 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-3
 - Re-add srpm macros, just leave them empty
   Resolves: bz#1733133
