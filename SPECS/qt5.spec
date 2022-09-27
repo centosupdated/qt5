@@ -5,8 +5,8 @@
 %endif
 
 Name: qt5
-Version: 5.15.2
-Release: 9%{?dist}
+Version: 5.15.3
+Release: 1%{?dist}
 Summary: Qt5 meta package
 License: GPLv3
 URL: https://getfedora.org/
@@ -141,6 +141,10 @@ echo "- Qt5 devel meta package" > %{buildroot}%{_docdir}/qt5-devel/README
 
 
 %changelog
+* Thu Mar 24 2022 Jan Grulich <jgrulich@redhat.com> - 5.15.3-1
+- 5.15.3
+  Resolves: bz#2061352
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 5.15.2-9
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
