@@ -1,6 +1,6 @@
 
 Name: qt5
-Version: 5.15.2
+Version: 5.15.3
 Release: 1%{?dist}
 Summary: Qt5 meta package
 License: GPLv3
@@ -136,6 +136,10 @@ echo "- Qt5 devel meta package" > %{buildroot}%{_docdir}/qt5-devel/README
 
 
 %changelog
+* Thu Mar 24 2022 Jan Grulich <jgrulich@redhat.com> - 5.15.3-1
+- 5.15.3
+  Resolves: bz#2061377
+
 * Mon Mar 29 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-1
 - 5.15.2
   Resolves: bz#1928156
